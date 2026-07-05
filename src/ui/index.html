@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Resumen Programación Diaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ── Panel de marca ─────────────────────────────────────────────── -->
+    <aside class="brand">
+      <div class="brand-top">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h1>Resumen<br/>Programación<br/>Diaria</h1>
+        <p class="brand-sub">
+          Genera el <strong>Excel</strong> y el <strong>PowerPoint</strong> del resumen
+          ejecutivo directamente desde la base de datos de la UT, sin depender del servidor.
+        </p>
+      </div>
+
+      <ul class="brand-list">
+        <li><span class="dot"></span>Despacho y costo marginal (CMO)</li>
+        <li><span class="dot"></span>Generación por tipo, central y empresa</li>
+        <li><span class="dot"></span>Niveles, caudales y mantenimientos</li>
+        <li><span class="dot"></span>Mercado regional y clima en centrales</li>
+      </ul>
+
+      <div class="brand-footer">Gerencia Comercial · CEL</div>
+    </aside>
+
+    <!-- ── Panel principal ────────────────────────────────────────────── -->
+    <main class="panel">
+
+      <!-- Formulario -->
+      <section id="vista-form" class="vista">
+        <h2>Generar resumen</h2>
+        <p class="hint">Los archivos se guardan en la carpeta de destino con el nombre
+          <code>Resumen_ProgDiaria_&lt;fecha&gt;</code>.</p>
+
+        <form id="form" autocomplete="off">
+          <div class="grid">
+            <label class="field">
+              <span>Día a generar</span>
+              <input type="date" id="fecha" required />
+              <small id="fecha-ayuda"></small>
+            </label>
+
+            <label class="field">
+              <span>Carpeta de destino</span>
+              <div class="input-btn">
+                <input type="text" id="carpeta" readonly />
+                <button type="button" id="btn-carpeta" class="btn ghost" title="Elegir carpeta">Cambiar…</button>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Usuario de la UT</span>
+              <input type="text" id="usuario" placeholder="usuario Oracle" required spellcheck="false" />
+            </label>
+
+            <label class="field">
+              <span>Contraseña de la UT</span>
+              <div class="input-btn">
+                <input type="password" id="password" placeholder="••••••••" required />
+                <button type="button" id="btn-ver" class="btn ghost" title="Mostrar/ocultar">👁</button>
+              </div>
+              <small>No se guarda: se usa solo para esta generación.</small>
+            </label>
+          </div>
+
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="gen-xls" checked /><span>📊 Excel (.xlsx)</span></label>
+            <label class="chip"><input type="checkbox" id="gen-ppt" checked /><span>📽 PowerPoint (.pptx)</span></label>
+          </div>
+
+          <div id="alerta" class="alerta oculto"></div>
+
+          <div class="acciones">
+            <button type="submit" id="btn-generar" class="btn primario">Generar resumen</button>
+            <button type="button" id="btn-probar" class="btn secundario">Probar conexión UT</button>
+          </div>
+        </form>
+
+        <details class="avanzado">
+          <summary>Opciones avanzadas</summary>
+          <div class="avanzado-body">
+            <label class="field">
+              <span>Servidor UT (host/servicio)</span>
+              <input type="text" id="connect-string" spellcheck="false" />
+            </label>
+
+            <div class="catalogo-box">
+              <div>
+                <strong>Catálogo de recursos</strong>
+                <div id="catalogo-info" class="catalogo-info">—</div>
+              </div>
+              <div class="catalogo-acciones">
+                <button type="button" id="btn-cat-importar" class="btn ghost">Importar .json…</button>
+                <button type="button" id="btn-cat-actualizar" class="btn ghost">Actualizar desde MongoDB</button>
+              </div>
+              <label class="field">
+                <span>URL de MongoDB (opcional, solo para actualizar el catálogo)</span>
+                <input type="text" id="mongo-url" placeholder="mongodb://usuario:clave@servidor:27017/BASE?authSource=admin" spellcheck="false" />
+              </label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Progreso -->
+      <section id="vista-progreso" class="vista oculto">
+        <h2>Generando…</h2>
+        <p class="hint" id="progreso-fecha"></p>
+        <ul class="pasos" id="pasos"></ul>
+      </section>
+
+      <!-- Resultado -->
+      <section id="vista-resultado" class="vista oculto">
+        <div id="resultado-header"></div>
+        <div id="resultado-archivos"></div>
+        <div id="resultado-avisos"></div>
+        <div class="acciones">
+          <button type="button" id="btn-volver" class="btn primario">Generar otro</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
